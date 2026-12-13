@@ -18,6 +18,7 @@ class SubmissionTypeModel extends Model
         'Description',
         'DateCreated',
         'IsActive',
+        'ProofRequired',
     ];
 
     // Returns a SubmissionType along with its ApprovalStep rows

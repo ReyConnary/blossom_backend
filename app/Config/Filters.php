@@ -35,6 +35,7 @@ class Filters extends BaseFilters
         'pagecache'     => PageCache::class,
         'performance'   => PerformanceMetrics::class,
         'jwtAuth' => \App\Filters\JwtAuthFilter::class,
+        'adminOnly' => \App\Filters\AdminFilter::class,
     ];
 
     /**

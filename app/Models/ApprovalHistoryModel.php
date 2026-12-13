@@ -19,6 +19,7 @@ class ApprovalHistoryModel extends Model
         'Decision',
         'IsOverride',
         'DateCreated',
+        'Reason',
     ];
 
     public function forSubmission(int $submissionId): array

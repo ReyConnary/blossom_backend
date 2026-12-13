@@ -50,6 +50,7 @@ class SubmissionTypeController extends ResourceController
             'PersonnelID' => $this->request->getVar('PersonnelID'),
             'Title'       => $this->request->getVar('Title'),
             'Description' => $this->request->getVar('Description'),
+            'ProofRequired' => filter_var($this->request->getVar('ProofRequired'), FILTER_VALIDATE_BOOLEAN),
             'DateCreated' => date('Y-m-d H:i:s'),
             'IsActive'    => true,
         ];
@@ -76,4 +77,6 @@ class SubmissionTypeController extends ResourceController
         $model->update($id, ['IsActive' => false]);
         return $this->respondUpdated(['message' => 'SubmissionType deactivated']);
     }
+
+
 }

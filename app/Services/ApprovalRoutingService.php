@@ -82,6 +82,9 @@ class ApprovalRoutingService
 
     private function escalateToMaster(int $hopsUsed): array
     {
+        log_message('debug', '[ApprovalRoutingService] Escalated to Master after {hops} hops', [
+    'hops' => $hopsUsed,
+]);
         $master = $this->personnelModel->findMaster();
 
         return [
