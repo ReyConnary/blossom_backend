@@ -190,15 +190,43 @@ class Database extends Config
         ],
     ];
 
-    public function __construct()
-    {
-        parent::__construct();
+    // public function __construct()
+    // {
+    //     parent::__construct();
 
-        // Ensure that we always set the database group to 'tests' if
-        // we are currently running an automated test suite, so that
-        // we don't overwrite live data on accident.
-        if (ENVIRONMENT === 'testing') {
-            $this->defaultGroup = 'tests';
-        }
+    //     // Ensure that we always set the database group to 'tests' if
+    //     // we are currently running an automated test suite, so that
+    //     // we don't overwrite live data on accident.
+    //     if (ENVIRONMENT === 'testing') {
+    //         $this->defaultGroup = 'tests';
+    //     }
+    // }
+
+
+public function __construct()
+{
+    parent::__construct();
+
+    if (ENVIRONMENT === 'testing') {
+        $this->defaultGroup = 'tests';
+        return;
     }
+
+    $databaseUrl = getenv('DATABASE_URL');
+
+    if ($databaseUrl !== false && $databaseUrl !== '') {
+        $db = parse_url($databaseUrl);
+
+        if ($db === false) {
+            throw new \RuntimeException('Invalid DATABASE_URL');
+        }
+
+        $this->default['hostname'] = $db['host'];
+        $this->default['username'] = rawurldecode($db['user']);
+        $this->default['password'] = rawurldecode($db['pass']);
+        $this->default['database'] = rawurldecode(ltrim($db['path'], '/'));
+        $this->default['port'] = $db['port'] ?? 3306;
+    }
+}
+
 }
