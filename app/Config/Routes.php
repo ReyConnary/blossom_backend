@@ -60,6 +60,16 @@ $routes->get('personnel/(:num)', 'PersonnelController::show/$1');
     $routes->get('assignments/receiver/(:num)', 'AssignmentController::forReceiver/$1');
     $routes->get('assignments/issuer/(:num)', 'AssignmentController::forIssuer/$1');
     $routes->get('assignments/pending-verification/(:num)', 'AssignmentController::pendingVerification/$1');
+$routes->get(
+    'assignments/all-pending',
+    'AssignmentController::allPending'
+);
+
+$routes->post(
+    'assignments/(:num)/override',
+    'AssignmentController::override/$1'
+);
+
 
     // Personnel
     $routes->get('personnel/subordinates/(:num)', 'PersonnelController::subordinates/$1');

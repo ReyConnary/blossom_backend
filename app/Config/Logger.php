@@ -5,6 +5,7 @@ namespace Config;
 use CodeIgniter\Config\BaseConfig;
 use CodeIgniter\Log\Handlers\FileHandler;
 use CodeIgniter\Log\Handlers\HandlerInterface;
+use CodeIgniter\Log\Handlers\ErrorlogHandler;
 
 class Logger extends BaseConfig
 {
@@ -82,6 +83,19 @@ class Logger extends BaseConfig
          * File Handler
          * --------------------------------------------------------------------
          */
+ErrorlogHandler::class => [
+    'handles' => [
+        'critical',
+        'alert',
+        'emergency',
+        'debug',
+        'error',
+        'info',
+        'notice',
+        'warning',
+    ],
+    'messageType' => 0,
+],
         FileHandler::class => [
             // The log levels that this handler will handle.
             'handles' => [

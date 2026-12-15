@@ -24,6 +24,7 @@ class AssignmentModel extends Model
         'DateCreated',
         'DateFinished',
         'Deadline',
+        'RejectReason',
     ];
 
     // Assignments given TO a Receiver (Pekerja's own task list)
@@ -60,4 +61,11 @@ class AssignmentModel extends Model
             ->whereNotIn('Status', ['Verified', 'Rejected'])
             ->countAllResults() > 0;
     }
+
+public function allPendingVerification(): array
+{
+    return $this->where('Status', 'Completed')
+        ->orderBy('DateCreated', 'ASC')
+        ->findAll();
+}
 }

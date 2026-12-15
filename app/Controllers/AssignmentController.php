@@ -4,6 +4,7 @@ namespace App\Controllers;
 
 use App\Models\AssignmentModel;
 use CodeIgniter\RESTful\ResourceController;
+use App\Models\PersonnelModel;
 
 class AssignmentController extends ResourceController
 {
@@ -252,4 +253,103 @@ public function reject($assignmentId = null)
         }
         return $this->response->download($path, null, true);
     }
+
+// GET /assignments/all-pending
+// Master sees every assignment awaiting verification.
+public function allPending()
+{
+    if (! $this->isMaster()) {
+        return $this->fail('Master access required', 403);
+    }
+
+    $model = new AssignmentModel();
+
+    return $this->respond($model->allPendingVerification());
+}
+
+
+// POST /assignments/{id}/override
+// Master can override the Issuer's verification decision.
+public function override($assignmentId = null)
+{
+    if (! $this->isMaster()) {
+        return $this->fail('Master access required', 403);
+    }
+
+    $model = new AssignmentModel();
+    $assignment = $model->find($assignmentId);
+
+    if ($assignment === null) {
+        return $this->failNotFound('Assignment not found');
+    }
+
+    if ($assignment['Status'] !== 'Completed') {
+        return $this->fail(
+            'Hanya Assignment berstatus Completed yang dapat di-override',
+            409
+        );
+    }
+
+    $decision = $this->request->getVar('Decision');
+    $reason = trim((string) $this->request->getVar('Reason'));
+
+    if (! in_array($decision, ['Verified', 'Rejected'], true)) {
+        return $this->failValidationErrors(
+            "Decision must be 'Verified' or 'Rejected'"
+        );
+    }
+
+    if ($decision === 'Rejected' && $reason === '') {
+        return $this->failValidationErrors('Alasan penolakan wajib diisi');
+    }
+
+    $update = [
+        'Status'       => $decision,
+        'IsOverride'   => true,
+        'DateFinished' => date('Y-m-d H:i:s'),
+    ];
+
+    if ($decision === 'Rejected') {
+        $update['RejectReason'] = $reason;
+    } else {
+        $update['RejectReason'] = null;
+    }
+
+    $db = \Config\Database::connect();
+
+    $db->table('assignment')
+        ->where('AssignmentID', $assignmentId)
+        ->where('Status', 'Completed')
+        ->update($update);
+
+    if ($db->affectedRows() === 0) {
+        return $this->fail(
+            'Assignment sudah diproses oleh permintaan lain',
+            409
+        );
+    }
+
+    return $this->respond([
+        'message' => 'Assignment ' . strtolower($decision) . ' by Master override',
+        'Status' => $decision,
+        'IsOverride' => true,
+    ]);
+}
+
+
+// Check the authenticated JWT user's current database clearance.
+private function isMaster(): bool
+{
+    $personnelId = $this->request->personnelId ?? null;
+
+    if (empty($personnelId)) {
+        return false;
+    }
+
+    $personnel = (new PersonnelModel())->find($personnelId);
+
+    return $personnel !== null
+        && (int) $personnel['ClearanceID'] === 3
+        && (bool) $personnel['IsActive'];
+}
 }
