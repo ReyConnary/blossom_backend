@@ -14,25 +14,25 @@ class DashboardController extends ResourceController
     $db = \Config\Database::connect();
     $since = date('Y-m-d H:i:s', strtotime('-30 days'));
 
-    $personnelActive = $db->table('personnel')->where('IsActive', 1)->countAllResults();
+    $personnelActive = $db->table('Personnel')->where('IsActive', 1)->countAllResults();
 
-    $submissionTotal = $db->table('submission')->where('DateCreated >=', $since)->countAllResults();
-    $submissionPending = $db->table('submission')->where('DateCreated >=', $since)->where('Status', 'Pending')->countAllResults();
-    $submissionApproved = $db->table('submission')->where('DateCreated >=', $since)->where('Status', 'Approved')->countAllResults();
-    $submissionRejected = $db->table('submission')->where('DateCreated >=', $since)->where('Status', 'Rejected')->countAllResults();
+    $submissionTotal = $db->table('Submission')->where('DateCreated >=', $since)->countAllResults();
+    $submissionPending = $db->table('Submission')->where('DateCreated >=', $since)->where('Status', 'Pending')->countAllResults();
+    $submissionApproved = $db->table('Submission')->where('DateCreated >=', $since)->where('Status', 'Approved')->countAllResults();
+    $submissionRejected = $db->table('Submission')->where('DateCreated >=', $since)->where('Status', 'Rejected')->countAllResults();
 
-    $assignmentTotal = $db->table('assignment')->where('DateCreated >=', $since)->countAllResults();
-    $assignmentVerified = $db->table('assignment')->where('DateCreated >=', $since)->where('Status', 'Verified')->countAllResults();
-    $assignmentInProgress = $db->table('assignment')
+    $assignmentTotal = $db->table('Assignment')->where('DateCreated >=', $since)->countAllResults();
+    $assignmentVerified = $db->table('Assignment')->where('DateCreated >=', $since)->where('Status', 'Verified')->countAllResults();
+    $assignmentInProgress = $db->table('Assignment')
         ->where('DateCreated >=', $since)
         ->whereIn('Status', ['Assigned', 'InProgress', 'Completed'])
         ->countAllResults();
 
-    $recentSubmissions = $db->table('submission')
+    $recentSubmissions = $db->table('Submission')
         ->select("Title, DateCreated as DateCreated, 'Submission' as Type")
         ->orderBy('DateCreated', 'DESC')->limit(5)->get()->getResultArray();
 
-    $recentAssignments = $db->table('assignment')
+    $recentAssignments = $db->table('Assignment')
         ->select("Title, DateCreated as DateCreated, 'Assignment' as Type")
         ->orderBy('DateCreated', 'DESC')->limit(5)->get()->getResultArray();
 

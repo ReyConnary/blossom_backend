@@ -64,7 +64,7 @@ $deadline = $input['Deadline'] ?? null;
         }
 
         $db = \Config\Database::connect();
-        $db->table('assignment') // verify this table name matches your schema
+        $db->table('Assignment') // verify this table name matches your schema
             ->where('AssignmentID', $assignmentId)
             ->where('Status', 'Assigned')
             ->update(['Status' => 'InProgress']);
@@ -106,7 +106,7 @@ $deadline = $input['Deadline'] ?? null;
         }
 
         $db = \Config\Database::connect();
-        $db->table('assignment')
+        $db->table('Assignment')
             ->where('AssignmentID', $assignmentId)
             ->where('Status', 'InProgress')
             ->update([
@@ -143,7 +143,7 @@ $deadline = $input['Deadline'] ?? null;
         }
 
         $db = \Config\Database::connect();
-        $db->table('assignment')
+        $db->table('Assignment')
             ->where('AssignmentID', $assignmentId)
             ->where('Status', 'Completed')
             ->update([
@@ -185,7 +185,7 @@ public function reject($assignmentId = null)
     }
 
     $db = \Config\Database::connect();
-    $db->table('assignment')
+    $db->table('Assignment')
         ->where('AssignmentID', $assignmentId)
         ->where('Status', 'Completed')
         ->update(['Status' => 'Rejected', 'RejectReason' => $reason]);
@@ -214,7 +214,7 @@ public function reject($assignmentId = null)
         }
 
         $db = \Config\Database::connect();
-        $db->table('assignment')
+        $db->table('Assignment')
             ->where('AssignmentID', $assignmentId)
             ->where('Status', 'Rejected')
             ->update(['Status' => 'InProgress']);
@@ -317,7 +317,7 @@ public function override($assignmentId = null)
 
     $db = \Config\Database::connect();
 
-    $db->table('assignment')
+    $db->table('Assignment')
         ->where('AssignmentID', $assignmentId)
         ->where('Status', 'Completed')
         ->update($update);

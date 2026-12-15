@@ -152,7 +152,7 @@ if ($decisionInput === 'Rejected' && empty(trim((string) $reason))) {
     $db->transStart();
 
     if ($decisionInput === 'Rejected') {
-        $db->table('submission')
+        $db->table('Submission')
             ->where('SubmissionID', $submissionId)
             ->where('Status', 'Pending')
             ->where('CurrentStep', $lockedStep)
@@ -190,7 +190,7 @@ if ($decisionInput === 'Rejected' && empty(trim((string) $reason))) {
     $nextStep   = $lockedStep + 1;
 
     if ($nextStep > $totalSteps) {
-        $db->table('submission')
+        $db->table('Submission')
             ->where('SubmissionID', $submissionId)
             ->where('Status', 'Pending')
             ->where('CurrentStep', $lockedStep)
@@ -223,7 +223,7 @@ if ($decisionInput === 'Rejected' && empty(trim((string) $reason))) {
     }
 
     // approveContinue
-    $db->table('submission')
+    $db->table('Submission')
         ->where('SubmissionID', $submissionId)
         ->where('Status', 'Pending')
         ->where('CurrentStep', $lockedStep)
