@@ -2,11 +2,21 @@
 
 use CodeIgniter\Router\RouteCollection;
 
+log_message('error', 'REQUEST URI: ' . ($_SERVER['REQUEST_URI'] ?? 'unknown'));
+log_message('error', 'REQUEST METHOD: ' . ($_SERVER['REQUEST_METHOD'] ?? 'unknown'));
+
 /** @var RouteCollection $routes */
 $routes->get('/', 'Home::index');
 
     // Login
-$routes->post('api/login', 'Api\AuthController::login');
+$routes->post('api/login', '\App\Controllers\Api\AuthController::login');
+// $routes->post('api/login', 'Api\AuthController::login');
+// $routes->post('api/login', static function () {
+//     return 'LOGIN ROUTE MATCHED';
+// });
+$routes->post('api/test', static function () {
+    return 'API ROUTE WORKS';
+});
 $routes->post('api/refresh', 'Api\AuthController::refresh');
 $routes->get('api/uploads/personnel/(:any)', 'PersonnelController::picture/$1');
 $routes->get('api/uploads/assignments/(:any)', 'AssignmentController::proof/$1');
