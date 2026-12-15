@@ -9,7 +9,8 @@ log_message('error', 'REQUEST METHOD: ' . ($_SERVER['REQUEST_METHOD'] ?? 'unknow
 $routes->get('/', 'Home::index');
 
     // Login
-$routes->post('api/login', 'Api\AuthController::login');
+$routes->post('api/login', '\App\Controllers\Api\AuthController::login');
+// $routes->post('api/login', 'Api\AuthController::login');
 // $routes->post('api/login', static function () {
 //     return 'LOGIN ROUTE MATCHED';
 // });
