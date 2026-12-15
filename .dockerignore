@@ -1,0 +1,11 @@
+
+.git
+.github
+.env
+.env.*
+!.env.example
+vendor/
+tests/
+.phpunit.cache/
+writable/cache/*
+writable/logs/*
