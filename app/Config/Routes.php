@@ -2,6 +2,9 @@
 
 use CodeIgniter\Router\RouteCollection;
 
+log_message('error', 'REQUEST URI: ' . ($_SERVER['REQUEST_URI'] ?? 'unknown'));
+log_message('error', 'REQUEST METHOD: ' . ($_SERVER['REQUEST_METHOD'] ?? 'unknown'));
+
 /** @var RouteCollection $routes */
 $routes->get('/', 'Home::index');
 
