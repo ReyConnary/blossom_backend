@@ -10,6 +10,9 @@ $routes->get('/', 'Home::index');
 
     // Login
 $routes->post('api/login', 'Api\AuthController::login');
+$routes->post('api/test', static function () {
+    return 'API ROUTE WORKS';
+});
 $routes->post('api/refresh', 'Api\AuthController::refresh');
 $routes->get('api/uploads/personnel/(:any)', 'PersonnelController::picture/$1');
 $routes->get('api/uploads/assignments/(:any)', 'AssignmentController::proof/$1');
