@@ -25,6 +25,7 @@ class AssignmentModel extends Model
         'DateFinished',
         'Deadline',
         'RejectReason',
+        'IsLate',
     ];
 
     // Assignments given TO a Receiver (Pekerja's own task list)
@@ -67,5 +68,17 @@ public function allPendingVerification(): array
     return $this->where('Status', 'Completed')
         ->orderBy('DateCreated', 'ASC')
         ->findAll();
+}
+
+public function refreshLateStatus(): void
+{
+    $db = \Config\Database::connect();
+    $today = date('Y-m-d');
+
+    $db->table('Assignment')
+        ->where('Deadline <', $today)
+        ->where('IsLate', 0)
+        ->where('Status !=', 'Verified')
+        ->update(['IsLate' => 1]);
 }
 }

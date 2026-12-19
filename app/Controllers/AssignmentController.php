@@ -230,18 +230,21 @@ public function reject($assignmentId = null)
     public function forReceiver($personnelId = null)
     {
         $model = new AssignmentModel();
+        $model->refreshLateStatus(); // runs the automatic check before returning data
         return $this->respond($model->forReceiver((int) $personnelId));
     }
 
     public function forIssuer($personnelId = null)
     {
         $model = new AssignmentModel();
+        $model->refreshLateStatus(); // runs the automatic check before returning data
         return $this->respond($model->forIssuer((int) $personnelId));
     }
 
     public function pendingVerification($personnelId = null)
     {
         $model = new AssignmentModel();
+        $model->refreshLateStatus(); // runs the automatic check before returning data
         return $this->respond($model->pendingVerificationFor((int) $personnelId));
     }
 
